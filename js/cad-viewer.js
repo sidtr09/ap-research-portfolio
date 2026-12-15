@@ -420,7 +420,7 @@
 
       /* Power electronics */
       const bt = this.makePart('battery', 'Battery and power',
-        'The 7.4 V LiPo battery powers everything. A separate 5 V regulator and a 5 A fuse give the Raspberry Pi its own clean power.', new V3(-0.8, 0.12, -0.1));
+        'A 7.4 V LiPo battery powers the drive motor, ESC, servo, and ESP32-S3, while a separate INIU P55 USB-C PD power bank, 12 V PD trigger cable, and Yahboom 5 V / 5 A board power the Raspberry Pi 5 and LiDAR.', new V3(-0.8, 0.12, -0.1));
       const lipo = new THREE.ExtrudeGeometry(roundedRectShape(0.4, 1.3, 0.04), { depth: 0.2, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
       lipo.rotateX(-Math.PI / 2);
       bt.add(lipo, 'solid', [-0.3, -0.16, -0.3], null, 35);

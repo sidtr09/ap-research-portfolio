@@ -11,12 +11,12 @@
     rl: ['Reinforcement learning (RL)', 'A type of machine learning where an agent learns by trial and error. It gets rewards for good actions (like making progress around the track) and penalties for bad ones (like crashing).'],
     policy: ['Policy', 'The "brain" that a reinforcement learning agent learns. It takes in what the car senses and decides how to steer and how fast to go.'],
     curriculum: ['Curriculum learning', 'Training a model on tasks in a planned order, like how a school class starts with easy lessons before hard ones. In my project, the "curriculum" is the order of practice tracks.'],
-    discrepancy: ['Discrepancy score (Δ)', 'My measure of how wrong the simulator is about a track. It is the difference between the real lap time and the simulated lap time on that track.'],
+    discrepancy: ['Discrepancy score (Δ)', 'My proposed measure of how wrong the simulator is about a track. For completed laps it is |t_real − t_sim|; crashes and partial laps require a completion-adjusted scoring rule before Phase 3 trials.'],
     ppo: ['PPO (Proximal Policy Optimization)', 'A popular reinforcement learning algorithm. It improves the policy in small, careful steps so that training stays stable.'],
     f1tenth: ['F1TENTH', 'An open-source platform for 1/10-scale autonomous race cars. It includes F1TENTH Gym, a simulator that I use to train my car before it drives in real life.'],
     sb3: ['Stable-Baselines3', 'A Python library with ready-to-use reinforcement learning algorithms, including PPO. I use it to train my policy.'],
     lidar: ['LiDAR', 'A sensor that spins a laser and measures how far away objects are in every direction. My car uses it to "see" the walls of the track.'],
-    step: ['Step', 'One small moment of driving. At each step, the car reads its sensors, the policy picks a steering angle and speed, and the car moves a tiny bit. My real-world budget is 15,000 steps, about 30 minutes of driving.'],
+    step: ['Step', 'One control cycle of driving: read sensors, run the policy, and output steering and speed commands. My proposed real-world budget is 15,000 steps (roughly 30 minutes estimated at ~8–10 Hz; exact time depends on the physical loop rate).'],
     episode: ['Episode', 'One practice run. An episode starts when the car is placed on the track and ends when it finishes a lap, crashes, or runs out of time.'],
     return: ['Return (score)', 'The total reward the car earns in one episode. The car earns points for moving forward and loses points for crashing, so a higher return means better driving.'],
     checkpoint: ['Checkpoint', 'A saved copy of the policy at one point in training. I test a checkpoint every 10,000 steps to see how the car improves over time.'],
@@ -34,7 +34,7 @@
     uart: ['UART', 'A simple way for two boards to send data to each other over two wires, one for sending and one for receiving. My Pi and ESP32 talk this way.'],
     pwm: ['PWM (pulse-width modulation)', 'A signal that switches on and off very quickly. The length of each "on" pulse tells a servo what angle to turn to, or tells a speed controller how fast to run the motor.'],
     esc: ['ESC (electronic speed controller)', 'A circuit that controls how much power goes to the drive motor. Mine also has a built-in 5 V regulator that powers the servo and ESP32.'],
-    ubec: ['UBEC', 'A voltage regulator that turns the 7.4 V battery power into a steady 5 V. Mine powers only the Raspberry Pi, so motor noise cannot reset it.'],
+    usb_pd: ['USB-C PD (Power Delivery)', 'A USB-C charging protocol that lets a device or trigger cable negotiate higher voltages (like 12 V) from a power bank before stepping it down to a steady 5 V / 5 A for the Raspberry Pi 5.'],
     lipo: ['LiPo battery', 'A lithium-polymer battery. It is light and powerful, but it can catch fire if it is damaged, over-drained, or charged the wrong way, so it needs careful handling.'],
     servo: ['Servo', 'A small motor that turns to an exact angle when it gets a PWM signal. On my car, it steers the front wheels.']
   };
